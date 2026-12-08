@@ -23,7 +23,7 @@
         that:
           - sat_url | length > 0
           - sat_url is match('^https?://')
-      fail_msg: "sat_url is empty or missing scheme ('{{ sat_url }}'). Check the attached Satellite credential."
+        fail_msg: "sat_url is empty or missing scheme ('{{ sat_url }}'). Check the attached Satellite credential."
 
     - name: Look up target host in Red Hat Satellite
       ansible.builtin.uri:
