@@ -5,7 +5,7 @@
   gather_facts: false
 
   vars:
-    sat_url: "{{ lookup('env', 'SATELLITE_SERVER_URL') }}"
+    sat_url: "{{ lookup('env', 'SATELLITE_SERVER') }}"
     sat_user: "{{ lookup('env', 'SATELLITE_USERNAME') }}"
     sat_pass: "{{ lookup('env', 'SATELLITE_PASSWORD') }}"
     incoming_cves: >-
