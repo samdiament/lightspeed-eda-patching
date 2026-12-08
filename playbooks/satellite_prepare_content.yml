@@ -5,7 +5,7 @@
   gather_facts: false
 
   vars:
-    sat_url: "{{ lookup('env', 'SATELLITE_SERVER') }}"
+    sat_url: "{{ lookup('env', 'SATELLITE_SERVER_URL') }}"
     sat_user: "{{ lookup('env', 'SATELLITE_USERNAME') }}"
     sat_pass: "{{ lookup('env', 'SATELLITE_PASSWORD') }}"
     incoming_cves: >-
@@ -18,6 +18,13 @@
       }}
 
   tasks:
+    - name: Validate Satellite URL from credential environment
+      ansible.builtin.assert:
+        that:
+          - sat_url | length > 0
+          - sat_url is match('^https?://')
+      fail_msg: "sat_url is empty or missing scheme ('{{ sat_url }}'). Check the attached Satellite credential."
+
     - name: Look up target host in Red Hat Satellite
       ansible.builtin.uri:
         url: "{{ sat_url }}/api/v2/hosts/{{ target_host }}"
